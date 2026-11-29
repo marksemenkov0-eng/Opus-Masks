@@ -1,0 +1,14 @@
+name: Build Opus Masks
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: mod }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: git clone --depth 1 https://github.com/narezy/MargyC margyc
+      - run: python3 margyc/tools/build_mod.py mod -o opus-masks.mcmod
+      - uses: actions/upload-artifact@v4
+        with: { name: opus-masks, path: opus-masks.mcmod }
