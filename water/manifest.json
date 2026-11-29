@@ -1,0 +1,16 @@
+{
+  "id": "pixel-water",
+  "name": "Pixel Water",
+  "description": "Пиксельная бутылочка поверх Claude. Тап — +1 бутылка воды, долгий тап — отменить, тащи — переставить. Счётчик сам обнуляется каждый день.",
+  "author": "@bold_ha",
+  "version": "1.0",
+  "api": 1,
+  "entry": "cat.boldha.water.PixelWater",
+  "settings": [
+    {"key": "enabled", "type": "toggle", "title": "Показывать бутылочку", "default": true},
+    {"key": "goal", "type": "number", "title": "Цель на день (бутылок)", "description": "Когда бутылочка полная — цель выполнена.", "default": 4},
+    {"key": "size", "type": "choice", "title": "Размер", "options": ["Маленькая", "Средняя", "Большая"], "default": "Средняя"},
+    {"key": "toast", "type": "toggle", "title": "Тост при нажатии", "default": true},
+    {"key": "tell_claude", "type": "toggle", "title": "Рассказывать Claude", "description": "Claude будет знать, сколько ты сегодня выпил.", "default": false}
+  ]
+}
