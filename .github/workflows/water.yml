@@ -1,0 +1,17 @@
+name: Build Pixel Water
+on:
+  push:
+    paths: ['water/**', '.github/workflows/water.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: repo }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: git clone --depth 1 https://github.com/narezy/MargyC margyc
+      - run: python3 margyc/tools/build_mod.py repo/water -o pixel-water.mcmod
+      - uses: actions/upload-artifact@v4
+        with: { name: pixel-water, path: pixel-water.mcmod }
